@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#121212">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="অনির্বানের খাওয়াদাওয়া">
+    <title>অনির্বানের খাওয়াদাওয়া</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            height: 100%;
+            height: 100dvh;
+            background-color: #121212;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px;
+        }
+
+        header {
+            text-align: center;
+            padding: 6px 0 12px 0;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            letter-spacing: 0.3px;
+        }
+
+        .button-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .sound-btn {
+            background: linear-gradient(145deg, #242424, #1a1a1a);
+            border: 1.5px solid #333;
+            border-radius: 16px;
+            color: #ffffff;
+            font-size: clamp(1.1rem, 4.2vw, 1.35rem);
+            font-weight: 700;
+            padding: 8px 10px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+            transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            line-height: 1.2;
+        }
+
+        .sound-btn:active, .sound-btn.playing {
+            transform: scale(0.95);
+            background: #2e7d32;
+            border-color: #66bb6a;
+            box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-yes {
+            border-color: #2e7d32;
+            background: linear-gradient(145deg, #1b2e1e, #162218);
+        }
+        .btn-no {
+            border-color: #c62828;
+            background: linear-gradient(145deg, #2e1b1b, #221616);
+        }
+        .btn-stop {
+            border-color: #ef6c00;
+            background: linear-gradient(145deg, #2e2318, #221a13);
+        }
+
+        .icon {
+            font-size: clamp(1.4rem, 5vw, 1.7rem);
+            flex-shrink: 0;
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            .button-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                max-width: 100%;
+            }
+            .sound-btn {
+                flex-direction: column;
+                gap: 4px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>অনির্বানের খাওয়াদাওয়া</h1>
+    </header>
+
+    <main class="button-grid">
+        <!-- Quick Responses -->
+        <button class="sound-btn btn-yes" onpointerdown="playAudio(this, 'Audio/ha.mp3')">
+            <span class="icon">✅</span>
+            <span>হাঁ</span>
+        </button>
+
+        <button class="sound-btn btn-no" onpointerdown="playAudio(this, 'Audio/na.mp3')">
+            <span class="icon">❌</span>
+            <span>না</span>
+        </button>
+
+        <button class="sound-btn btn-stop" onpointerdown="playAudio(this, 'Audio/thamo.mp3')">
+            <span class="icon">✋</span>
+            <span>থামো</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/aro_kichu_lagbe_na.mp3')">
+            <span class="icon">🙅‍♂️</span>
+            <span>আরো কিছু লাগবে না</span>
+        </button>
+
+        <!-- Water -->
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/thanda_jol.mp3')">
+            <span class="icon">🧊</span>
+            <span>ঠান্ডা জল</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/gorom_jol.mp3')">
+            <span class="icon">♨️</span>
+            <span>গরম জল</span>
+        </button>
+
+        <!-- Food Items -->
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/dal.mp3')">
+            <span class="icon">🥣</span>
+            <span>ডাল</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/sobji.mp3')">
+            <span class="icon">🥗</span>
+            <span>সবজি</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/doi.mp3')">
+            <span class="icon">🥛</span>
+            <span>দই</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/mishti.mp3')">
+            <span class="icon">🍮</span>
+            <span>মিষ্টি</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/lebu.mp3')">
+            <span class="icon">🍋</span>
+            <span>লেবু</span>
+        </button>
+
+        <button class="sound-btn" onpointerdown="playAudio(this, 'Audio/payaj.mp3')">
+            <span class="icon">🧅</span>
+            <span>পেঁয়াজ</span>
+        </button>
+    </main>
+
+    <script>
+        let currentAudio = null;
+        let repeatTimer = null;
+
+        function playAudio(buttonElement, filePath) {
+            if (navigator.vibrate) {
+                navigator.vibrate(25);
+            }
+
+            // Stop any currently playing audio or pending repeat
+            if (repeatTimer) {
+                clearTimeout(repeatTimer);
+                repeatTimer = null;
+            }
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+            document.querySelectorAll('.sound-btn').forEach(btn => btn.classList.remove('playing'));
+            buttonElement.classList.add('playing');
+
+            let playCount = 0;
+            const maxRepeats = 2;
+            currentAudio = new Audio(filePath);
+
+            function startPlayback() {
+                playCount++;
+                currentAudio.currentTime = 0;
+                currentAudio.play().catch(error => {
+                    console.error("Audio error:", filePath, error);
+                    buttonElement.classList.remove('playing');
+                });
+            }
+
+            currentAudio.onended = () => {
+                if (playCount < maxRepeats) {
+                    // Brief 250ms pause before repeating the second time
+                    repeatTimer = setTimeout(startPlayback, 250);
+                } else {
+                    buttonElement.classList.remove('playing');
+                }
+            };
+
+            startPlayback();
+        }
+    </script>
+</body>
+</html>
+
